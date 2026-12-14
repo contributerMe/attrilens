@@ -10,7 +10,7 @@ from torch import nn
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
-MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "multitask-v0"
+MODEL_DIR = Path(__file__).resolve().parents[2] / "models" / "multitask-appliance-v1"
 
 
 class MultiHead(nn.Module):
@@ -33,11 +33,40 @@ class MultiHead(nn.Module):
         return {name: head(shared) for name, head in self.heads.items()}
 
 
+def preprocess_image(image: Image.Image, processor) -> torch.Tensor:
+    """Return the exact normalized pixel tensor used for model inference."""
+    if not isinstance(image, Image.Image):
+        raise ValueError("Please upload a readable image.")
+    return processor(images=image.convert("RGB"), return_tensors="pt")["pixel_values"]
+
+
+def preview_preprocessed(image: Image.Image, processor) -> Image.Image:
+    """Display the processed tensor with normalization reversed for human viewing."""
+    pixels = preprocess_image(image, processor)[0].detach().cpu()
+    image_processor = getattr(processor, "image_processor", processor)
+    if image_processor.do_normalize:
+        mean = torch.tensor(image_processor.image_mean, dtype=pixels.dtype)[:, None, None]
+        std = torch.tensor(image_processor.image_std, dtype=pixels.dtype)[:, None, None]
+        pixels = pixels * std + mean
+    if not image_processor.do_rescale:
+        pixels = pixels / 255.0
+    display = (pixels.clamp(0, 1).permute(1, 2, 0) * 255).round().to(torch.uint8).numpy()
+    return Image.fromarray(display)
+
+
+@lru_cache(maxsize=1)
+def get_processor():
+    """Reuse the pinned processor for preview and inference."""
+    config = json.loads((MODEL_DIR / "model-config.json").read_text(encoding="utf-8"))
+    return CLIPProcessor.from_pretrained(config["encoder"], revision=config["encoder_revision"])
+
+
 class Predictor:
     def __init__(self, model_dir: Path = MODEL_DIR):
         self.config = json.loads((model_dir / "model-config.json").read_text(encoding="utf-8"))
         encoder, revision = self.config["encoder"], self.config["encoder_revision"]
-        self.processor = CLIPProcessor.from_pretrained(encoder, revision=revision)
+        self.processor = (get_processor() if model_dir == MODEL_DIR
+                          else CLIPProcessor.from_pretrained(encoder, revision=revision))
         self.encoder = CLIPModel.from_pretrained(encoder, revision=revision).eval()
         self.head = MultiHead(self.config)
         # Load only tensor weights from our saved checkpoint, not arbitrary pickle objects.
@@ -51,9 +80,9 @@ class Predictor:
         if top_k < 1:
             raise ValueError("top_k must be positive")
         # Match training: RGB conversion, pinned processor and L2-normalized CLIP features.
-        inputs = self.processor(images=image.convert("RGB"), return_tensors="pt")
+        pixel_values = preprocess_image(image, self.processor)
         with torch.inference_mode():
-            features = self.encoder.get_image_features(pixel_values=inputs["pixel_values"])
+            features = self.encoder.get_image_features(pixel_values=pixel_values)
             features = features / features.norm(dim=-1, keepdim=True)
             logits = self.head(features)
         return {
