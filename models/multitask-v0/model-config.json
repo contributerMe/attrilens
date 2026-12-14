@@ -1,0 +1,57 @@
+{
+  "encoder": "openai/clip-vit-base-patch32",
+  "encoder_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "source_revision": "2056e79dc1771bf32a67ad0f437b0250041ec117",
+  "labels": {
+    "item_type": [
+      "blender",
+      "dress",
+      "drinking cup",
+      "jacket",
+      "jeans",
+      "microwave",
+      "pan",
+      "refrigerator",
+      "shirt",
+      "t-shirt",
+      "trousers",
+      "washing machine"
+    ],
+    "color": [
+      "beige",
+      "black",
+      "blue",
+      "brown",
+      "green",
+      "grey",
+      "orange",
+      "pink",
+      "purple",
+      "red",
+      "white",
+      "yellow"
+    ],
+    "pattern": [
+      "animal",
+      "checkered",
+      "dots",
+      "floral",
+      "geometric",
+      "plain",
+      "striped"
+    ]
+  },
+  "embedding_dim": 512,
+  "shared_hidden_dim": 512,
+  "dropout": 0.3,
+  "seed": 42,
+  "best_epoch": 24,
+  "selected_manifest_sha256": "d2d93aece6a0a53ea40b2e33cedaa8e387b08192b3dd3a37bded6f45af6339cb",
+  "scope": "item type across all sources; single-color and pattern labels for clothing only",
+  "limitations": [
+    "Frozen encoder; no multi-label color, material, component, condition, brand or size model.",
+    "Color/pattern evaluated on labeled clothing subset only; missing not negative.",
+    "Unverified garment grouping, near duplicates, source-category shortcuts and selected views.",
+    "Unfamiliar items and real shop photos not evaluated."
+  ]
+}

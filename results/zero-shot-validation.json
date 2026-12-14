@@ -1,0 +1,306 @@
+{
+  "dataset": "attrilens-combined-v0",
+  "checkpoint": "openai/clip-vit-base-patch32",
+  "checkpoint_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "split": "validation",
+  "candidate_labels": [
+    "blender",
+    "dress",
+    "drinking cup",
+    "jacket",
+    "jeans",
+    "microwave",
+    "pan",
+    "refrigerator",
+    "shirt",
+    "t-shirt",
+    "trousers",
+    "washing machine"
+  ],
+  "examples": 773,
+  "accuracy": 0.7399741267787839,
+  "top_3_accuracy": 0.9573091849935317,
+  "macro_f1": 0.8167452077368194,
+  "classification_report": {
+    "blender": {
+      "precision": 0.8333333333333334,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.8333333333333334,
+      "support": 6.0
+    },
+    "dress": {
+      "precision": 1.0,
+      "recall": 0.35714285714285715,
+      "f1-score": 0.5263157894736842,
+      "support": 126.0
+    },
+    "drinking cup": {
+      "precision": 0.96875,
+      "recall": 0.9393939393939394,
+      "f1-score": 0.9538461538461539,
+      "support": 33.0
+    },
+    "jacket": {
+      "precision": 0.4322033898305085,
+      "recall": 1.0,
+      "f1-score": 0.6035502958579881,
+      "support": 51.0
+    },
+    "jeans": {
+      "precision": 0.9041095890410958,
+      "recall": 0.66,
+      "f1-score": 0.7630057803468208,
+      "support": 100.0
+    },
+    "microwave": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 6.0
+    },
+    "pan": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 22.0
+    },
+    "refrigerator": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 61.0
+    },
+    "shirt": {
+      "precision": 0.5315315315315315,
+      "recall": 0.5042735042735043,
+      "f1-score": 0.5175438596491229,
+      "support": 117.0
+    },
+    "t-shirt": {
+      "precision": 0.7619047619047619,
+      "recall": 0.8495575221238938,
+      "f1-score": 0.803347280334728,
+      "support": 113.0
+    },
+    "trousers": {
+      "precision": 0.7034482758620689,
+      "recall": 0.9272727272727272,
+      "f1-score": 0.8,
+      "support": 110.0
+    },
+    "washing machine": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 28.0
+    },
+    "accuracy": 0.7399741267787839,
+    "macro avg": {
+      "precision": 0.844606740125275,
+      "recall": 0.8392478236283547,
+      "f1-score": 0.8167452077368194,
+      "support": 773.0
+    },
+    "weighted avg": {
+      "precision": 0.7995935568107636,
+      "recall": 0.7399741267787839,
+      "f1-score": 0.7324776583839824,
+      "support": 773.0
+    }
+  },
+  "confusion_labels": [
+    "blender",
+    "dress",
+    "drinking cup",
+    "jacket",
+    "jeans",
+    "microwave",
+    "pan",
+    "refrigerator",
+    "shirt",
+    "t-shirt",
+    "trousers",
+    "washing machine"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      45,
+      0,
+      14,
+      1,
+      0,
+      0,
+      0,
+      34,
+      23,
+      9,
+      0
+    ],
+    [
+      1,
+      0,
+      31,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0,
+      0,
+      34,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      22,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      61,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      51,
+      0,
+      0,
+      0,
+      0,
+      59,
+      7,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17,
+      96,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      6,
+      0,
+      0,
+      0,
+      1,
+      0,
+      102,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      28
+    ]
+  ],
+  "examples_by_source": {
+    "clothing": 617,
+    "abo": 61,
+    "tudobonus": 95
+  },
+  "limitations": [
+    "Single heuristic-selected image per item; not verified best view.",
+    "Class choices are closed set; no unfamiliar-item rejection or calibrated probabilities.",
+    "Dataset has source-category shortcuts and unverified groupings; near duplicates not checked.",
+    "No color, pattern or other attribute targets evaluated."
+  ]
+}

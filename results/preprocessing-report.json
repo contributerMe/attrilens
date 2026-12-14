@@ -1,0 +1,89 @@
+{
+  "input_root": "/kaggle/input/notebooks/mlrookienimesh/kaggle-clothing-audit-ipynb/attrilens-combined-v0",
+  "items": 7722,
+  "images": 16399,
+  "selected_items": 7722,
+  "errors": [],
+  "items_without_usable_image": [],
+  "exact_hashes_across_splits": 0,
+  "source_groups_across_splits": 0,
+  "item_type_by_split": {
+    "blender": {
+      "train": 26,
+      "validation": 6,
+      "test": 5
+    },
+    "dress": {
+      "train": 778,
+      "test": 96,
+      "validation": 126
+    },
+    "drinking cup": {
+      "train": 299,
+      "validation": 33,
+      "test": 39
+    },
+    "jacket": {
+      "test": 64,
+      "train": 510,
+      "validation": 51
+    },
+    "jeans": {
+      "validation": 100,
+      "train": 803,
+      "test": 97
+    },
+    "microwave": {
+      "train": 199,
+      "test": 45,
+      "validation": 6
+    },
+    "pan": {
+      "train": 129,
+      "validation": 22,
+      "test": 16
+    },
+    "refrigerator": {
+      "train": 590,
+      "validation": 61,
+      "test": 64
+    },
+    "shirt": {
+      "train": 773,
+      "test": 110,
+      "validation": 117
+    },
+    "t-shirt": {
+      "train": 779,
+      "validation": 113,
+      "test": 108
+    },
+    "trousers": {
+      "train": 780,
+      "test": 110,
+      "validation": 110
+    },
+    "washing machine": {
+      "train": 511,
+      "test": 18,
+      "validation": 28
+    }
+  },
+  "selected_view_by_source": {
+    "abo": {
+      "main": 575
+    },
+    "clothing": {
+      "front": 5625
+    },
+    "tudobonus": {
+      "None": 1522
+    }
+  },
+  "limitations": [
+    "Selection is a heuristic, not a quality assessment; inspect seller-style images and unlabeled appliance views.",
+    "No near duplicate audit; clothing timestamp grouping unverified.",
+    "Classes are not stratified and sources are strongly correlated with category.",
+    "No normalized color/pattern labels; no attribute evaluation possible."
+  ]
+}
