@@ -9,3 +9,5 @@ __pycache__/
 data/review-samples/
 data/kaggle-runs/
 sample-metadata.jsonl
+
+*.egg-info/

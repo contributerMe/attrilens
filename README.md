@@ -39,6 +39,21 @@ Kaggle notebooks run data processing and GPU training in the cloud:
 
 The training run rejoins the pinned clothing release to obtain color and pattern labels. It uses masked losses for missing attribute targets, one heuristic-selected view per item, a frozen encoder and validation-based checkpoint selection. The notebooks' package installs, runtime and Kaggle availability may change; verify the steps for your environment. A saved notebook output is not automatically a persistent Kaggle Dataset.
 
+## Run the Gradio demo
+
+The demo runs inference locally on CPU; it does not train a model or download the dataset. Install Python 3.12 or 3.13 and run:
+
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+python app/gradio_app.py
+```
+
+Open http://127.0.0.1:7860, upload a photo and click **Suggest attributes**. The first prediction downloads the pinned pretrained CLIP checkpoint into the Hugging Face cache; this requires internet and additional local disk space. Later predictions reuse the cached weights. The first load can take time and CPU inference may be slow. Use photos you have permission to test; the interface does not upload them to a public share link.
+
+Choose or enter the item type. Clothing types display color and pattern suggestions; the user can select another option or enter their own. The seller supplies condition and can edit the resulting draft. The model always suggests one of its known item types and cannot reliably identify unfamiliar products. Its clothing color and pattern models are not supported for household items or appliances. Scores are not calibrated and are not displayed as confidence.
+
 ## Project structure
 
 - `scripts/`: Kaggle dataset build, preprocessing, baseline and training code.
@@ -54,4 +69,4 @@ Run the lightweight local checks with Python 3.12+:
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-There is currently no inference API or upload demo. Next steps are broader attribute labels, improved item and duplicate grouping, a separate real-world evaluation set, and an inference pipeline that uses the same encoder revision and image preprocessing as training.
+There is currently no inference API. Next steps are broader attribute labels, improved item and duplicate grouping, a separate real-world evaluation set, and an inference pipeline that uses the same encoder revision and image preprocessing as training.
